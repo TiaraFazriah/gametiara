@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎀 Pinky Playland - Game Random Lucu!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --pink-50: #FFF0F3;
+            --pink-100: #FFE0E6;
+            --pink-200: #FFC2D1;
+            --pink-300: #FFA3B8;
+            --pink-400: #FF85A1;
+            --pink-500: #FF6B8A;
+            --pink-600: #E84573;
+            --pink-700: #C9305E;
+            --rose: #FFD6E0;
+            --lavender: #F0E6FF;
+            --peach: #FFEEE6;
+            --mint: #E6FFF5;
+            --cream: #FFF8F0;
+            --gold: #FFD700;
+            --text-dark: #5C2340;
+            --text-medium: #8B4060;
+            --text-light: #B06080;
+            --shadow-pink: 0 4px 20px rgba(255, 107, 138, 0.3);
+            --shadow-soft: 0 2px 15px rgba(255, 133, 161, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: var(--pink-50);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ============ FLOATING DECORATIONS ============ */
+        .floating-deco {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatUp linear infinite;
+            opacity: 0.4;
+            font-size: 20px;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.4; }
+            90% { opacity: 0.4; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* ============ SPARKLE CURSOR ============ */
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            animation: sparkleFade 0.8s ease-out forwards;
+            font-size: 14px;
+        }
+
+        @keyframes sparkleFade {
+            0% { transform: scale(1) translateY(0); opacity: 1; }
+            100% { transform: scale(0) translateY(-30px); opacity: 0; }
+        }
+
+        /* ============ NAVBAR ============ */
+        .navbar {
+            background: rgba(255, 240, 243, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 16px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--pink-200);
+        }
+
+        .navbar-brand {
+            font-family: 'Pacifico', cursive;
+            font-size: 28px;
+            color: var(--pink-500);
+            text-shadow: 2px 2px 0px var(--pink-200);
+            cursor: default;
+        }
+
+        .navbar-brand i {
+            margin-right: 8px;
+            animation: wiggle 2s ease-in-out infinite;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        .nav-score {
+            background: linear-gradient(135deg, var(--pink-400), var(--pink-600));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 15px;
+            box-shadow: var(--shadow-pink);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-score i { color: var(--gold); }
+
+        /* ============ HERO ============ */
+        .hero {
+            background: linear-gradient(135deg, var(--pink-100), var(--rose), var(--lavender), var(--peach));
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            padding: 60px 20px 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(36px, 7vw, 64px);
+            color: var(--pink-600);
+            text-shadow: 3px 3px 0px rgba(255, 107, 138, 0.2);
+            margin-bottom: 12px;
+            animation: bounceIn 1s ease-out;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.95); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-medium);
+            font-weight: 500;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .hero-emojis {
+            margin-top: 20px;
+            font-size: 30px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* ============ GAME CARDS GRID ============ */
+        .games-section {
+            padding: 40px 20px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Pacifico', cursive;
+            font-size: 28px;
+            color: var(--pink-500);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        /* ============ GAME CARD ============ */
+        .game-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            border: 2px solid var(--pink-200);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .game-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-pink);
+            border-color: var(--pink-300);
+        }
+
+        .game-card-header {
+            padding: 24px 24px 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .game-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .game-icon.mirror { background: linear-gradient(135deg, #FF6B8A, #FF85A1); }
+        .game-icon.wheel { background: linear-gradient(135deg, #E84573, #FF6B8A); }
+        .game-icon.snack { background: linear-gradient(135deg, #FF85A1, #FFA3B8); }
+        .game-icon.love { background: linear-gradient(135deg, #C9305E, #E84573); }
+        .game-icon.mood { background: linear-gradient(135deg, #FFA3B8, #FFC2D1); }
+        .game-icon.dare { background: linear-gradient(135deg, #FF6B8A, #C9305E); }
+
+        .game-card-header h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .game-card-header p {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        .game-card-body {
+            padding: 0 24px 24px;
+        }
+
+        /* ============ BUTTONS ============ */
+        .btn-pink {
+            background: linear-gradient(135deg, var(--pink-400), var(--pink-600));
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-pink);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-pink:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 25px rgba(255, 107, 138, 0.5);
+        }
+
+        .btn-pink:active {
+            transform: scale(0.97);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--pink-500);
+            border: 2px solid var(--pink-300);
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            background: var(--pink-100);
+            border-color: var(--pink-400);
+        }
+
+        /* ============ RESULT BOX ============ */
+        .result-box {
+            background: linear-gradient(135deg, var(--pink-50), var(--rose));
+            border: 2px dashed var(--pink-300);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 16px;
+            text-align: center;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            transition: all 0.3s ease;
+        }
+
+        .result-box.active {
+            border-style: solid;
+            border-color: var(--pink-400);
+            animation: popIn 0.4s ease-out;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .result-emoji {
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .result-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-dark);
+            line-height: 1.5;
+        }
+
+        .result-sub {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        /* ============ SPIN WHEEL ============ */
+        .wheel-container {
+            position: relative;
+            width: 220px;
+            height: 220px;
+            margin: 16px auto;
+        }
+
+        .wheel-canvas {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 4px solid var(--pink-400);
+            box-shadow: var(--shadow-pink);
+        }
+
+        .wheel-pointer {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 28px;
+            z-index: 2;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .wheel-result {
+            text-align: center;
+            margin-top: 12px;
+            font-weight: 700;
+            font-size: 17px;
+            color: var(--pink-600);
+            min-height: 28px;
+        }
+
+        /* ============ LOVE METER ============ */
+        .love-inputs {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .love-inputs input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 2px solid var(--pink-200);
+            border-radius: 12px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-dark);
+            background: var(--pink-50);
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .love-inputs input:focus {
+            border-color: var(--pink-400);
+        }
+
+        .love-inputs input::placeholder {
+            color: var(--pink-300);
+        }
+
+        .love-heart {
+            font-size: 22px;
+            color: var(--pink-400);
+            flex-shrink: 0;
+        }
+
+        .love-meter {
+            background: var(--pink-100);
+            border-radius: 50px;
+            height: 28px;
+            overflow: hidden;
+            margin-top: 12px;
+            position: relative;
+        }
+
+        .love-meter-fill {
+            height: 100%;
+            border-radius: 50px;
+            background: linear-gradient(90deg, var(--pink-300), var(--pink-500), #E84573);
+            transition: width 1.5s ease-out;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            color: white;
+            width: 0%;
+        }
+
+        /* ============ MOOD PICKER ============ */
+        .mood-options {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .mood-btn {
+            background: var(--pink-50);
+            border: 2px solid var(--pink-200);
+            border-radius: 14px;
+            padding: 12px 6px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .mood-btn:hover {
+            background: var(--pink-100);
+            border-color: var(--pink-400);
+            transform: scale(1.05);
+        }
+
+        .mood-btn.selected {
+            background: var(--pink-200);
+            border-color: var(--pink-500);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .mood-btn .mood-emoji { font-size: 26px; display: block; }
+        .mood-btn .mood-label { font-size: 11px; font-weight: 600; color: var(--text-medium); margin-top: 4px; }
+
+        /* ============ DARE CHALLENGE ============ */
+        .dare-category {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .dare-cat-btn {
+            padding: 6px 16px;
+            border-radius: 50px;
+            border: 2px solid var(--pink-200);
+            background: white;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-medium);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dare-cat-btn:hover, .dare-cat-btn.active {
+            background: var(--pink-400);
+            color: white;
+            border-color: var(--pink-400);
+        }
+
+        /* ============ SNACK GENERATOR ============ */
+        .snack-visual {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            justify-content: center;
+        }
+
+        .snack-slot {
+            width: 60px;
+            height: 60px;
+            background: var(--pink-100);
+            border: 2px dashed var(--pink-300);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            transition: all 0.3s;
+        }
+
+        .snack-slot.rolling {
+            animation: slotSpin 0.15s linear infinite;
+        }
+
+        @keyframes slotSpin {
+            0% { transform: rotateX(0); }
+            100% { transform: rotateX(90deg); }
+        }
+
+        /* ============ TOAST ============ */
+        .toast-container {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: white;
+            border: 2px solid var(--pink-300);
+            border-radius: 16px;
+            padding: 14px 20px;
+            box-shadow: var(--shadow-pink);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.4s ease-out;
+            max-width: 300px;
+        }
+
+        @keyframes slideIn {
+            0% { transform: translateX(100%); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+
+        .toast.fade-out {
+            animation: slideOut 0.3s ease-in forwards;
+        }
+
+        @keyframes slideOut {
+            0% { transform: translateX(0); opacity: 1; }
+            100% { transform: translateX(100%); opacity: 0; }
+        }
+
+        /* ============ FOOTER ============ */
+        .footer {
+            background: linear-gradient(135deg, var(--pink-200), var(--rose));
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-medium);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .footer .heart-beat {
+            display: inline-block;
+            animation: heartbeat 1.2s ease-in-out infinite;
+            color: var(--pink-600);
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.3); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.3); }
+            56% { transform: scale(1); }
+        }
+
+        /* ============ CONFETTI ============ */
+        .confetti-piece {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 768px) {
+            .games-grid { grid-template-columns: 1fr; }
+            .hero { padding: 40px 16px 35px; }
+            .hero p { font-size: 15px; }
+            .navbar { padding: 12px 16px; }
+            .navbar-brand { font-size: 22px; }
+            .mood-options { grid-template-columns: repeat(4, 1fr); }
+            .wheel-container { width: 180px; height: 180px; }
+            .wheel-canvas { width: 180px; height: 180px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="navbar-brand"><i class="fa-solid fa-bow-ribbon"></i> Pinky Playland</div>
+    <div class="nav-score">
+        <i class="fa-solid fa-star"></i>
+        <span id="totalScore">0</span> Poin
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <h1>Hai, Cantik!</h1>
+    <p>Main game random yang lucu dan seru abis! Klik-klik aja, siapa tahu dapat kejutan!</p>
+    <div class="hero-emojis">🎀💖✨🌸🦋💕</div>
+</section>
+
+<!-- Games Section -->
+<section class="games-section">
+    <h2 class="section-title"><i class="fa-solid fa-gamepad"></i> Pilih Gamemu!</h2>
+    <div class="games-grid">
+
+        <!-- Game 1: Magic Mirror -->
+        <div class="game-card">
+            <div class="game-card-header">
+                <div class="game-icon mirror"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                <div>
+                    <h3>Magic Mirror</h3>
+                    <p>Cermin ajaib buat ramal kamu hari ini</p>
+                </div>
+            </div>
+            <div class="game-card-body">
+                <button class="btn-pink" onclick="magicMirror()"><i class="fa-solid fa-wand-sparkles"></i> Tanya Cermin</button>
+                <div class="result-box" id="mirrorResult">
+                    <div class="result-text" style="color: var(--text-light);">Klik tombol buat tanya cermin!</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game 2: Spin Wheel -->
+        <div class="game-card">
+            <div class="game-card-header">
+                <div class="game-icon wheel"><i class="fa-solid fa-circle-notch"></i></div>
+                <div>
+                    <h3>Spin the Wheel</h3>
+                    <p>Putar roda buat dapat kejutan!</p>
+                </div>
+            </div>
+            <div class="game-card-body">
+                <div class="wheel-container">
+                    <div class="wheel-pointer">🔻</div>
+                    <canvas class="wheel-canvas" id="wheelCanvas" width="440" height="440"></canvas>
+                </div>
+                <div style="text-align:center;">
+                    <button class="btn-pink" id="spinBtn" onclick="spinWheel()"><i class="fa-solid fa-rotate"></i> Putar!</button>
+                </div>
+                <div class="wheel-result" id="wheelResult"></div>
+            </div>
+        </div>
+
+        <!-- Game 3: Snack Generator -->
+        <div class="game-card">
+            <div class="game-card-header">
+                <div class="game-icon snack"><i class="fa-solid fa-cookie-bite"></i></div>
+                <div>
+                    <h3>Snack Generator</h3>
+                    <p>Bingung mau ngemil apa? Ini jawabannya!</p>
+                </div>
+            </div>
+            <div class="game-card-body">
+                <div class="snack-visual">
+                    <div class="snack-slot" id="slot1">❓</div>
+                    <div class="snack-slot" id="slot2">❓</div>
+                    <div class="snack-slot" id="slot3">❓</div>
+                </div>
+                <button class="btn-pink" onclick="generateSnack()"><i class="fa-solid fa-shuffle"></i> Generate Snack!</button>
+                <div class="result-box" id="snackResult">
+                    <div class="result-text" style="color: var(--text-light);">Mau ngemil apa yaa?</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game 4: Love Calculator -->
+        <div class="game-card">
+            <div class="game-card-header">
+                <div class="game-icon love"><i class="fa-solid fa-heart-pulse"></i></div>
+                <div>
+                    <h3>Love Calculator</h3>
+                    <p>Hitung kecocokan cinta kamu!</p>
+                </div>
+            </div>
+            <div class="game-card-body">
+                <div class="love-inputs">
+                    <input type="text" id="name1" placeholder="Nama kamu" maxlength="20">
+                    <span class="love-heart"><i class="fa-solid fa-heart"></i></span>
+                    <input type="text" id="name2" placeholder="Nama dia" maxlength="20">
+                </div>
+                <button class="btn-pink" onclick="calcLove()"><i class="fa-solid fa-fire"></i> Cek Kecocokan!</button>
+                <div class="love-meter"><div class="love-meter-fill" id="loveFill"></div></div>
+                <div class="result-box" id="loveResult">
+                    <div class="result-text" style="color: var(--text-light);">Siapa jodohmu?</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game 5: Mood Booster -->
+        <div class="game-card">
+            <div class="game-card-header">
+                <div class="game-icon mood"><i class="fa-solid fa-face-smile-beam"></i></div>
+                <div>
+                    <h3>Mood Booster</h3>
+                    <p>Mood kamu gimana nih? Dapat saran!</p>
+                </div>
+            </div>
+            <div class="game-card-body">
+                <div class="mood-options" id="moodOptions">
+                    <button class="mood-btn" onclick="selectMood(this, 'senang')" data-mood="senang">
+                        <span class="mood-emoji">😊</span>
+                        <span class="mood-label">Senang</span>
+                    </button>
+                    <button class="mood-btn" onclick="selectMood(this, 'sedih')" data-mood="sedih">
+                        <span class="mood-emoji">😢</span>
+                        <span class="mood-label">Sedih</span>
+                    </button>
+                    <button class="mood-btn" onclick="selectMood(this, 'galau')" data-mood="galau">
+                        <span class="mood-emoji">😵‍💫</span>
+                        <span class="mood-label">Galau</span>
+                    </button>
+                    <button class="mood-btn" onclick="selectMood(this, 'marah')" data-mood="marah">
+                        <span class="mood-emoji">😤</span>
+                        <span class="mood-label">Marah</span>
+                    </button>
+                    <button class="mood-btn" onclick="selectMood(this, 'lelah')" data-mood="lelah">
+                        <span class="mood-emoji">😴</span>
+                        <span class="mood-label">Lelah</span>
+                    </button>
+                    <button class="mood-btn" onclick="selectMood(this, 'bingung')" data-mood="bingung">
+                        <span class="mood-emoji">🤔</span>
+                        <span class="mood-label">Bingung</span>
+                    </button>
+                    <button class="mood-btn" onclick="selectMood(this, 'semangat')" data-mood="semangat">
+                        <span class="mood-emoji">🔥</span>
+                        <span class="mood-label">Semangat</span>
+                    </button>
+                    <button class="mood-btn" onclick="selectMood(this, 'lapar')" data-mood="lapar">
+                        <span class="mood-emoji">🍔</span>
+                        <span class="mood-label">Lapar</span>
+                    </button>
+                </div>
+                <button class="btn-pink" onclick="getMoodBoost()"><i class="fa-solid fa-bolt"></i> Boost Mood!</button>
+                <div class="result-box" id="moodResult">
+                    <div class="result-text" style="color: var(--text-light);">Pilih mood dulu yaa!</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game 6: Truth or Dare -->
+        <div class="game-card">
+            <div class="game-card-header">
+                <div class="game-icon dare"><i class="fa-solid fa-bolt-lightning"></i></div>
+                <div>
+                    <h3>Truth or Dare</h3>
+                    <p>Berani tantangan? Coba klik!</p>
+                </div>
+            </div>
+            <div class="game-card-body">
+                <div class="dare-category">
+                    <button class="dare-cat-btn active" onclick="selectDareCat(this, 'truth')">Truth</button>
+                    <button class="dare-cat-btn" onclick="selectDareCat(this, 'dare')">Dare</button>
+                    <button class="dare-cat-btn" onclick="selectDareCat(this, 'wouldyou')">Would You</button>
+                </div>
+                <button class="btn-pink" onclick="getDare()"><i class="fa-solid fa-dice"></i> Acak!</button>
+                <div class="result-box" id="dareResult">
+                    <div class="result-text" style="color: var(--text-light);">Berani coba?</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    Dibuat dengan <span class="heart-beat"><i class="fa-solid fa-heart"></i></span> buat kamu yang cantik luar biasa!
+</footer>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+    // ============ GLOBAL STATE ============
+    let totalScore = 0;
+    let selectedMood = '';
+    let selectedDareCat = 'truth';
+    let isSpinning = false;
+
+    // ============ SPARKLE CURSOR ============
+    const sparkleChars = ['✨', '💖', '⭐', '🌸', '💫', '🎀'];
+    let lastSparkle = 0;
+    document.addEventListener('mousemove', (e) => {
+        const now = Date.now();
+        if (now - lastSparkle < 80) return;
+        lastSparkle = now;
+        const el = document.createElement('div');
+        el.className = 'sparkle';
+        el.textContent = sparkleChars[Math.floor(Math.random() * sparkleChars.length)];
+        el.style.left = e.clientX + 'px';
+        el.style.top = e.clientY + 'px';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 800);
+    });
+
+    // ============ FLOATING DECORATIONS ============
+    const decoChars = ['🌸', '💖', '🎀', '✨', '💕', '🦋', '🌷', '💗', '🩰', '🌺'];
+    function createFloatingDeco() {
+        const el = document.createElement('div');
+        el.className = 'floating-deco';
+        el.textContent = decoChars[Math.floor(Math.random() * decoChars.length)];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.animationDuration = (8 + Math.random() * 12) + 's';
+        el.style.fontSize = (14 + Math.random() * 18) + 'px';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 20000);
+    }
+    setInterval(createFloatingDeco, 1500);
+
+    // ============ TOAST ============
+    function showToast(emoji, message) {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerHTML = `<span style="font-size:22px">${emoji}</span> ${message}`;
+        container.appendChild(toast);
+        setTimeout(() => {
+            toast.classList.add('fade-out');
+            setTimeout(() => toast.remove(), 300);
+        }, 3000);
+    }
+
+    // ============ CONFETTI ============
+    function launchConfetti() {
+        const colors = ['#FF6B8A', '#FF85A1', '#FFA3B8', '#FFC2D1', '#FFD6E0', '#FFD700', '#F0E6FF'];
+        for (let i = 0; i < 40; i++) {
+            const el = document.createElement('div');
+            el.className = 'confetti-piece';
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.top = '-10px';
+            el.style.width = (6 + Math.random() * 8) + 'px';
+            el.style.height = (6 + Math.random() * 8) + 'px';
+            el.style.background = colors[Math.floor(Math.random() * colors.length)];
+            el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+            el.style.animationDuration = (2 + Math.random() * 3) + 's';
+            el.style.animationDelay = Math.random() * 0.5 + 's';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 6000);
+        }
+    }
+
+    // ============ ADD SCORE ============
+    function addScore(pts) {
+        totalScore += pts;
+        document.getElementById('totalScore').textContent = totalScore;
+        showToast('⭐', `+${pts} Poin! Total: ${totalScore}`);
+    }
+
+    // ============ GAME 1: MAGIC MIRROR ============
+    const mirrorPredictions = [
+        { emoji: '🌟', text: 'Hari ini kamu bakal dapet kejutan manis!', sub: 'Jangan lupa senyum terus ya!' },
+        { emoji: '💰', text: 'Rejeki lagi ngampus nih, siap-siap!', sub: 'Tapi jangan lupa sedekah ya!' },
+        { emoji: '💕', text: 'Seseorang lagi mikirin kamu sekarang!', sub: 'Siapa yaa? 🤭' },
+        { emoji: '🌈', text: 'Setelah hujan pasti ada pelangi!', sub: 'Hal baik lagi di depan mata!' },
+        { emoji: '🏆', text: 'Kamu bakal jadi bintang hari ini!', sub: 'Shine bright, cantik!' },
+        { emoji: '🎶', text: 'Lagu yang lagi kamu dengerin itu tanda bagus!', sub: 'Keep listening!' },
+        { emoji: '🧿', text: 'Aura kamu lagi bersinar terang!', sub: 'Semoga terlindungi dari mata jin!' },
+        { emoji: '🎁', text: 'Bakal ada hadiah tak terduga!', sub: 'Coba cek sekitar kamu!' },
+        { emoji: '🦋', text: 'Transformasi besar lagi datang!', sub: 'Ulat jadi kupu-kupu, gitu!' },
+        { emoji: '🌸', text: 'Masa depanmu secantik bunga sakura!', sub: 'Trust the process!' },
+        { emoji: '☕', text: 'Minum kopi dulu, nanti jalan!', sub: 'Semua ada waktunya!' },
+        { emoji: '🪄', text: 'Magic kamu lagi aktif hari ini!', sub: 'Mantra: "Aku cantik dan aku tahu itu!"' },
+        { emoji: '📱', text: 'Bakal dapet chat dari orang spesial!', sub: 'Terus cek HP dengan penuh harapan!' },
+        { emoji: '🍰', text: 'Hari ini cocok buat makan kue!', sub: 'Diet? Besok aja!' },
+        { emoji: '✈️', text: 'Ada rejeki jalan-jalan nih!', sub: 'Ke mana yaa?' },
+    ];
+
+    function magicMirror() {
+        const pred = mirrorPredictions[Math.floor(Math.random() * mirrorPredictions.length)];
+        const box = document.getElementById('mirrorResult');
+        box.className = 'result-box active';
+        box.innerHTML = `
+            <div class="result-emoji">${pred.emoji}</div>
+            <div class="result-text">${pred.text}</div>
+            <div class="result-sub">${pred.sub}</div>
+        `;
+        addScore(5);
+        launchConfetti();
+    }
+
+    // ============ GAME 2: SPIN WHEEL ============
+    const wheelItems = [
+        { label: '10 Poin', color: '#FF6B8A', pts: 10 },
+        { label: '5 Poin', color: '#FFA3B8', pts: 5 },
+        { label: 'Cium!', color: '#FF85A1', pts: 0 },
+        { label: '25 Poin', color: '#E84573', pts: 25 },
+        { label: 'Dance!', color: '#FFC2D1', pts: 0 },
+        { label: '15 Poin', color: '#C9305E', pts: 15 },
+        { label: 'Selfie!', color: '#FFD6E0', pts: 0 },
+        { label: '50 Poin', color: '#FF6B8A', pts: 50 },
+    ];
+
+    const dareActions = {
+        'Cium!': 'Kirim sticker cium ke orang terdekat! 😘',
+        'Dance!': 'Dance 10 detik di tempat! 💃',
+        'Selfie!': 'Ambil selfie puk-puk dan upload! 🤳',
+    };
+
+    let wheelAngle = 0;
+
+    function drawWheel(angle) {
+        const canvas = document.getElementById('wheelCanvas');
+        const ctx = canvas.getContext('2d');
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+        const r = cx - 10;
+        const n = wheelItems.length;
+        const slice = (2 * Math.PI) / n;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = 0; i < n; i++) {
+            const startAngle = angle + i * slice;
+            const endAngle = startAngle + slice;
+
+            // Slice
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.arc(cx, cy, r, startAngle, endAngle);
+            ctx.closePath();
+            ctx.fillStyle = wheelItems[i].color;
+            ctx.fill();
+
+            // Border
+            ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Text
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(startAngle + slice / 2);
+            ctx.textAlign = 'right';
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 20px Quicksand, sans-serif';
+            ctx.shadowColor = 'rgba(0,0,0,0.3)';
+            ctx.shadowBlur = 4;
+            ctx.fillText(wheelItems[i].label, r - 16, 6);
+            ctx.restore();
+        }
+
+        // Center circle
+        ctx.beginPath();
+        ctx.arc(cx, cy, 22, 0, 2 * Math.PI);
+        ctx.fillStyle = 'white';
+        ctx.fill();
+        ctx.strokeStyle = '#FF6B8A';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.font = '20px serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#FF6B8A';
+        ctx.fillText('🎀', cx, cy + 7);
+    }
+
+    function spinWheel() {
+        if (isSpinning) return;
+        isSpinning = true;
+        document.getElementById('spinBtn').disabled = true;
+        document.getElementById('wheelResult').textContent = 'Berputar...';
+
+        const n = wheelItems.length;
+        const slice = (2 * Math.PI) / n;
+        // Spin at least 5 full rotations + random stop
+        const extraRotation = (5 + Math.random() * 5) * 2 * Math.PI;
+        const targetAngle = wheelAngle + extraRotation;
+        const duration = 4000;
+        const startTime = Date.now();
+        const startAngle = wheelAngle;
+
+        function animateSpin() {
+            const elapsed = Date.now() - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            // Ease out cubic
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const currentAngle = startAngle + (targetAngle - startAngle) * eased;
+
+            drawWheel(currentAngle);
+
+            if (progress < 1) {
+                requestAnimationFrame(animateSpin);
+            } else {
+                wheelAngle = currentAngle % (2 * Math.PI);
+                isSpinning = false;
+                document.getElementById('spinBtn').disabled = false;
+
+                // Determine result: pointer at top = angle -PI/2
+                const pointerAngle = (-Math.PI / 2 - wheelAngle % (2 * Math.PI) + 4 * Math.PI) % (2 * Math.PI);
+                const idx = Math.floor(pointerAngle / slice) % n;
+                const item = wheelItems[idx];
+
+                document.getElementById('wheelResult').textContent = `Kamu dapat: ${item.label}!`;
+                if (item.pts > 0) {
+                    addScore(item.pts);
+                } else {
+                    showToast('🎀', dareActions[item.label] || 'Lakukan tantangannya!');
+                    addScore(3);
+                }
+                launchConfetti();
+            }
+        }
+
+        animateSpin();
+    }
+
+    // Initial draw
+    drawWheel(0);
+
+    // ============ GAME 3: SNACK GENERATOR ============
+    const snackEmojis = ['🍩', '🍰', '🧁', '🍪', '🍫', '🍦', '🧇', '🥐', '🍿', '🥤', '🍡', '🎂', '🥐', '🌭', '🥪', '🍕', '🍔', '🌮', '🍣', '🍜'];
+    const snackNames = [
+        { name: 'Donat Guling', emoji: '🍩' },
+        { name: 'Kue Coklat Leleh', emoji: '🍰' },
+        { name: 'Cupcake Pink', emoji: '🧁' },
+        { name: 'Cookies Crispy', emoji: '🍪' },
+        { name: 'Coklat Bar Premium', emoji: '🍫' },
+        { name: 'Ice Cream Scoop', emoji: '🍦' },
+        { name: 'Waffle Madu', emoji: '🧇' },
+        { name: 'Croissant Butter', emoji: '🥐' },
+        { name: 'Popcorn Caramel', emoji: '🍿' },
+        { name: 'Bubble Milk Tea', emoji: '🥤' },
+        { name: 'Dango Mochi', emoji: '🍡' },
+        { name: 'Red Velvet Cake', emoji: '🎂' },
+        { name: 'Martabak Manis', emoji: '🥞' },
+        { name: 'Seblak Pedas', emoji: '🌶️' },
+        { name: 'Dimsum Ayam', emoji: '🥟' },
+        { name: 'Tteokbokki', emoji: '🍛' },
+        { name: 'Kentang Goreng', emoji: '🍟' },
+        { name: 'Roti Bakar Coklat', emoji: '🍞' },
+    ];
+
+    function generateSnack() {
+        const slots = [document.getElementById('slot1'), document.getElementById('slot2'), document.getElementById('slot3')];
+        slots.forEach(s => s.classList.add('rolling'));
+
+        let rollCount = 0;
+        const maxRolls = 15;
+        const interval = setInterval(() => {
+            slots.forEach(s => {
+                s.textContent = snackEmojis[Math.floor(Math.random() * snackEmojis.length)];
+            });
+            rollCount++;
+            if (rollCount >= maxRolls) {
+                clearInterval(interval);
+                slots.forEach(s => s.classList.remove('rolling'));
+
+                const snack = snackNames[Math.floor(Math.random() * snackNames.length)];
+                slots[0].textContent = snack.emoji;
+                slots[1].textContent = '➡️';
+                slots[2].textContent = '😋';
+
+                const box = document.getElementById('snackResult');
+                box.className = 'result-box active';
+                box.innerHTML = `
+                    <div class="result-emoji">${snack.emoji}</div>
+                    <div class="result-text">Snack kamu: ${snack.name}!</div>
+                    <div class="result-sub">Yuk, langsung cari sekarang!</div>
+                `;
+                addScore(5);
+                launchConfetti();
+            }
+        }, 100);
+    }
+
+    // ============ GAME 4: LOVE CALCULATOR ============
+    function calcLove() {
+        const n1 = document.getElementById('name1').value.trim();
+        const n2 = document.getElementById('name2').value.trim();
+        if (!n1 || !n2) {
+            showToast('💕', 'Isi kedua nama dulu yaa!');
+            return;
+        }
+
+        // Pseudo-random but consistent for same names
+        let hash = 0;
+        const combined = (n1 + n2).toLowerCase();
+        for (let i = 0; i < combined.length; i++) {
+            hash = ((hash << 5) - hash + combined.charCodeAt(i)) | 0;
+        }
+        const pct = 40 + Math.abs(hash % 61); // 40-100 range biar selalu bagus
+
+        const fill = document.getElementById('loveFill');
+        fill.style.width = '0%';
+
+        setTimeout(() => {
+            fill.style.width = pct + '%';
+            fill.textContent = pct + '%';
+        }, 100);
+
+        let verdict = '';
+        let emoji = '';
+        if (pct >= 80) { verdict = 'Jodoh banget! Aura cinta kalian kuat sekali!'; emoji = '🔥💕'; }
+        else if (pct >= 60) { verdict = 'Potensi besar nih! Terus dilanjutkan ya!'; emoji = '💖✨'; }
+        else { verdict = 'Masih bisa dikembangkan, terus berusaha!'; emoji = '🌸💗'; }
+
+        const box = document.getElementById('loveResult');
+        box.className = 'result-box active';
+        box.innerHTML = `
+            <div class="result-emoji">${emoji}</div>
+            <div class="result-text">${verdict}</div>
+            <div class="result-sub">${n1} & ${n2} = ${pct}% cocok!</div>
+        `;
+        addScore(8);
+        launchConfetti();
+    }
+
+    // ============ GAME 5: MOOD BOOSTER ============
+    function selectMood(btn, mood) {
+        document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedMood = mood;
+    }
+
+    const moodBoosts = {
+        senang: [
+            { emoji: '🎉', text: 'Semangat terus! Bagi kebahagiaan ke orang lain ya!', sub: 'Happiness is contagious!' },
+            { emoji: '🎨', text: 'Mood bagus nih, cocok buat kreativitas!', sub: 'Bikin karya sekarang!' },
+        ],
+        sedih: [
+            { emoji: '🤗', text: 'Gapapa sedih, besok pasti lebih baik!', sub: 'Boleh nangis, itu wajar!' },
+            { emoji: '🎵', text: 'Dengerin lagu favorit, tarik napas dalam!', sub: 'Music heals the soul!' },
+        ],
+        galau: [
+            { emoji: '📝', text: 'Tulis apa yang kamu rasakan, pasti lega!', sub: 'Journaling itu therapeutic!' },
+            { emoji: '🚶‍♀️', text: 'Jalan-jalan sebentar, clear your mind!', sub: 'Fresh air helps!' },
+        ],
+        marah: [
+            { emoji: '🧘‍♀️', text: 'Tarik napas 4 detik, tahan 7, hembuskan 8!', sub: 'Breathing technique bantu banget!' },
+            { emoji: '💪', text: 'Channelling amarah ke olahraga!', sub: 'Squat 20x, pasti hilang marahnya!' },
+        ],
+        lelah: [
+            { emoji: '🛁', text: 'Mandi air hangat, pakai bath bomb!', sub: 'Self-care dulu, cantik!' },
+            { emoji: '☕', text: 'Buat teh chamomile, rebahan yang bermakna!', sub: 'Rest is productive!' },
+        ],
+        bingung: [
+            { emoji: '🪙', text: 'Lempar koin! Sambil koin di udara, hati udah pilih!', sub: 'Trust your intuition!' },
+            { emoji: '🗂️', text: 'Tulis pilihan di kertas, prioritaskan!', sub: 'One step at a time!' },
+        ],
+        semangat: [
+            { emoji: '🚀', text: 'Gas! Manfaatin energi ini buat capai target!', sub: 'You go, girl!' },
+            { emoji: '📢', text: 'Spread the energy! Ajak teman juga semangat!', sub: 'Together we rise!' },
+        ],
+        lapar: [
+            { emoji: '🍳', text: 'Masak sesuatu yang simple tapi enak!', sub: 'Indomie level up? 👀' },
+            { emoji: '🛒', text: 'Order makanan fave, treat yourself!', sub: 'You deserve it!' },
+        ],
+    };
+
+    function getMoodBoost() {
+        if (!selectedMood) {
+            showToast('😊', 'Pilih mood kamu dulu yaa!');
+            return;
+        }
+        const boosts = moodBoosts[selectedMood];
+        const pick = boosts[Math.floor(Math.random() * boosts.length)];
+        const box = document.getElementById('moodResult');
+        box.className = 'result-box active';
+        box.innerHTML = `
+            <div class="result-emoji">${pick.emoji}</div>
+            <div class="result-text">${pick.text}</div>
+            <div class="result-sub">${pick.sub}</div>
+        `;
+        addScore(5);
+        launchConfetti();
+    }
+
+    // ============ GAME 6: TRUTH OR DARE ============
+    function selectDareCat(btn, cat) {
+        document.querySelectorAll('.dare-cat-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedDareCat = cat;
+    }
+
+    const dareData = {
+        truth: [
+            'Apa rahasia kecil yang belum pernah kamu bilang ke siapa-siapa?',
+            'Siapa orang yang paling sering kamu stalk di medsos?',
+            'Kapan terakhir kali kamu nangis dan kenapa?',
+            'Apa hal paling memalukan yang pernah kamu lakukan?',
+            'Kalau bisa ganti nama, mau ganti jadi apa?',
+            'Siapa crush pertama kamu?',
+            'Apa fear terbesar kamu?',
+            'Hal apa yang bikin kamu insecure?',
+            'Apa hal paling childish yang masih kamu lakukan?',
+            'Kalau bisa baca pikiran satu orang, siapa?',
+        ],
+        dare: [
+            'Kirim voice note nyanyi ke sahabatmu sekarang!',
+            'Post story selfie tanpa filter sekarang!',
+            'Telepon orang terakhir yang chat kamu, bilang "I love you"!',
+            'Dance random 15 detik dan rekam!',
+            'Chat mantan bilang "Kamu baik, terima kasih"!',
+            'Buat face paling jelek, foto, kirim ke grup!',
+            'Bicara pakai aksioma 1 menit ke orang di sebelahmu!',
+            'Tiru gaya jalan model runway sebentar!',
+            'Bilang "Aku cantik dan bangga!" sambil lihat cermin!',
+            'Hug orang terdekat selama 10 detik!',
+        ],
+        wouldyou: [
+            'Mau jadi kaya tapi sendiri, atau bahagia tapi pas-pasan?',
+            'Mau bisa terbang atau bisa invisibility?',
+            'Mau makan cumi hidup atau cium kodok?',
+            'Mau ga punya HP seminggu atau ga mandi seminggu?',
+            'Mau jadi seleb tapi dihate, atau anonim tapi disayang semua?',
+            'Mau waktu balik ke masa lalu atau lompat ke masa depan?',
+            'Mau bisa ngomong sama hewan atau baca pikiran manusia?',
+            'Mau hidup di dunia tanpa musik atau tanpa makanan enak?',
+            'Mau punya rambut warna-warni yang ganti tiap hari, atau selalu satu warna?',
+            'Mau ga bisa berhenti nyanyi atau ga bisa berhenti nari?',
+        ],
+    };
+
+    function getDare() {
+        const items = dareData[selectedDareCat];
+        const pick = items[Math.floor(Math.random() * items.length)];
+        const catEmoji = { truth: '🤔', dare: '🔥', wouldyou: '💭' };
+        const catLabel = { truth: 'Truth', dare: 'Dare', wouldyou: 'Would You' };
+        const box = document.getElementById('dareResult');
+        box.className = 'result-box active';
+        box.innerHTML = `
+            <div class="result-emoji">${catEmoji[selectedDareCat]}</div>
+            <div class="result-text">${pick}</div>
+            <div class="result-sub">${catLabel[selectedDareCat]} — Berani jawab jujur?</div>
+        `;
+        addScore(10);
+        launchConfetti();
+    }
+
+    // ============ INIT ============
+    // Tampilkan toast selamat datang
+    setTimeout(() => {
+        showToast('🎀', 'Selamat datang di Pinky Playland, Cantik!');
+    }, 800);
+</script>
+</body>
+</html>
